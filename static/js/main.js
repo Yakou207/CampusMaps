@@ -59,7 +59,20 @@ function route(panel) {
   else if (type === 'top' || type === 'picks') panel.openList(type);
 }
 
+// First visit to the home page: a short card explaining the site. Not shown when a shared
+// link opens a stall directly, and not shown again once seen.
+function showIntro() {
+  try {
+    if (location.hash || localStorage.getItem('intro-seen')) return;
+    localStorage.setItem('intro-seen', '1');
+  } catch {
+    return; // storage blocked: skip it rather than show it on every visit
+  }
+  document.getElementById('intro').showModal();
+}
+
 async function boot() {
+  showIntro();
   let data;
   try {
     data = await api.getPlaces();

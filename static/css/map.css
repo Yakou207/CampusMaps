@@ -220,3 +220,20 @@ html:has(body.page-map) { touch-action: pan-x pan-y; }
   font-size: var(--text-2xs); color: var(--color-muted); background: var(--color-surface); border-top-left-radius: var(--radius-sm);
 }
 .map-credit a { color: inherit; }
+
+/* first-visit intro card */
+.intro {
+  width: min(25rem, calc(100% - 2 * var(--space-md))); max-height: calc(100dvh - 2 * var(--space-md));
+  padding: var(--space-lg); overflow: auto;
+  background: var(--color-surface); color: var(--color-ink);
+  border: var(--rule-ink); border-radius: 14px; box-shadow: var(--shadow-lift);
+}
+.intro[open] { display: grid; gap: var(--space-md); animation: card-in var(--dur-short) var(--ease-out); }
+.intro::backdrop { background: oklch(26% 0.02 55 / 0.35); }
+.intro-title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 500; line-height: 1.2; }
+.intro-title .en { display: block; font-family: var(--font-body); font-size: var(--text-sm); }
+.intro p, .intro-steps { font-size: var(--text-sm); }
+.intro .en { display: block; }
+.intro-steps { display: grid; gap: var(--space-sm); margin: 0; padding-left: 1.4em; }
+.intro-steps strong { font-family: var(--font-display); font-size: var(--text-md); font-weight: 500; }
+.intro-start { width: 100%; }

@@ -50,6 +50,17 @@
     <div class="panel-body"></div>
   </div>
 </section>
+
+<dialog id="intro" class="intro" aria-labelledby="intro-title">
+  <h2 id="intro-title" class="intro-title">BNBU 食堂地图 <span class="en">Campus Food Map</span></h2>
+  <p>校园里每个食堂和摊位都在这张手绘地图上，分数来自同学们的评分。<span class="en">Every canteen and food stall on campus on one hand-drawn map, rated by students.</span></p>
+  <ol class="intro-steps">
+    <li><strong>搜菜品</strong> 在顶部搜索框输入想吃的，比如“麻辣烫”。<span class="en">Search for a dish or a stall.</span></li>
+    <li><strong>看评分榜</strong> 看看同学们打分最高的摊位。<span class="en">See which stalls students rate highest.</span></li>
+    <li><strong>评一下</strong> 打开任意摊位就能打星、写一句评价，不用注册。<span class="en">Open any stall to rate it. No sign-up.</span></li>
+  </ol>
+  <form method="dialog"><button class="btn btn-primary intro-start" autofocus>Start</button></form>
+</dialog>
 {% endblock %}
 {% block scripts %}
   <script src="{{ url_for('static', filename='vendor/d3-7.9.0.min.js') }}"></script>

@@ -5,6 +5,8 @@ import * as api from './api.js';
 import { h, icon, isDesktop, starLabel, stars, STAR_WORDS, timeAgo, trackEvent } from './util.js';
 
 const COMMENT_MAX = 200;
+const FEW_RATINGS = 3;  // scores from fewer ratings than this get a "Limited ratings" tag
+const PRIOR = 3;        // Top rated: each stall's score is smoothed as if it had 3 extra ratings at the site average
 const AREA = { phase1: ['一期', 'Phase 1'], phase2: ['二期', 'Phase 2'] };
 const SORTS = [
   ['default', '默认', 'Default'],
@@ -227,10 +229,15 @@ export function createPanel({ root, map, store, onChange }) {
     return h('button', { class: 'pv-back', type: 'button', onclick: back }, icon('back', ''), label);
   }
 
+  function fewTag(count, short = false) {
+    if (!(count > 0 && count < FEW_RATINGS)) return null;
+    return h('span', { class: 'tag', title: '评分较少 Limited ratings' }, short ? '评分少 Few' : '评分较少 Limited ratings');
+  }
+
   function scoreLine(p) {
     if (p.avg == null) return h('p', { class: 'score-line' }, stars(null), '暂无评分 · No ratings yet');
     return h('p', { class: 'score-line' }, stars(p.avg, starLabel(p.avg, p.count)),
-      h('strong', {}, p.avg.toFixed(1)), `${p.count} 条评分 · ${p.count} rating${p.count === 1 ? '' : 's'}`);
+      h('strong', {}, p.avg.toFixed(1)), `${p.count} 条评分 · ${p.count} rating${p.count === 1 ? '' : 's'}`, fewTag(p.count));
   }
 
   function stallRow(s, { rank, showCanteen } = {}) {
@@ -249,7 +256,7 @@ export function createPanel({ root, map, store, onChange }) {
       s.name_en ? h('span', { class: 'stall-en' }, s.name_en) : null,
       h('span', { class: 'stall-sub' }, sub)),
     h('span', { class: 'stall-score' },
-      s.avg == null ? h('span', {}, '暂无评分') : [h('strong', {}, s.avg.toFixed(1)), stars(s.avg, starLabel(s.avg, s.count)), `${s.count} 条`])));
+      s.avg == null ? h('span', {}, '暂无评分') : [h('strong', {}, s.avg.toFixed(1)), stars(s.avg, starLabel(s.avg, s.count)), `${s.count} 条`, fewTag(s.count, true)])));
   }
 
   function sortStalls(list) {
@@ -337,7 +344,8 @@ export function createPanel({ root, map, store, onChange }) {
       h('div', { class: 'summary-avg' },
         h('strong', {}, avg == null ? '–' : avg.toFixed(1)),
         stars(avg, starLabel(avg, count)),
-        h('span', { class: 'summary-count' }, `${count} 条评分 · ${count} rating${count === 1 ? '' : 's'}`)),
+        h('span', { class: 'summary-count' }, `${count} 条评分 · ${count} rating${count === 1 ? '' : 's'}`),
+        fewTag(count)),
       h('ul', { class: 'dist', 'aria-label': '评分分布 Rating breakdown' }, [5, 4, 3, 2, 1].map((n) => h('li', {},
         h('span', {}, `${n}★`),
         h('span', { class: 'dist-bar' }, h('span', { style: `transform:scaleX(${distribution[n] / max})` })),
@@ -496,24 +504,31 @@ export function createPanel({ root, map, store, onChange }) {
   }
 
   function listView(type) {
-    let title, titleEn, items, empty;
+    let title, titleEn, items, empty, note;
     if (type === 'top') {
       title = '评分榜';
       titleEn = 'Top rated stalls';
-      items = [...store.stalls.values()].filter((s) => s.count > 0)
-        .sort((a, b) => b.avg - a.avg || b.count - a.count).slice(0, 20);
+      // smoothed score = (the stall's stars + PRIOR × site average) / (its ratings + PRIOR),
+      // so a stall with one 5-star rating doesn't outrank one with many good ratings
+      const rated = [...store.stalls.values()].filter((s) => s.count > 0);
+      const total = rated.reduce((n, s) => n + s.count, 0);
+      const mean = rated.reduce((sum, s) => sum + s.avg * s.count, 0) / total;
+      const smoothed = (s) => (s.avg * s.count + PRIOR * mean) / (s.count + PRIOR);
+      items = rated.sort((a, b) => smoothed(b) - smoothed(a) || b.count - a.count).slice(0, 20);
+      note = "同时看分数和评分人数，一条五星好评不会直接登顶。 · Ranked by score and number of ratings, so one 5-star rating can't top the list.";
       empty = ['还没有人评分', 'Nobody has rated a stall yet. Open any stall on the map and be the first.'];
     } else {
       title = '新生推荐';
       titleEn = 'Picks for freshers';
       items = [...store.stalls.values()].filter((s) => s.pick);
       empty = ['推荐清单整理中', 'Our list of picks is on its way. Meanwhile, check the top rated stalls.'];
+      note = '学长学姐挑的第一周可以放心去吃的摊位 · Safe bets for your first week, chosen by older students.';
     }
     return h('div', { class: 'pv' },
       h('header', { class: 'pv-head' },
         h('h2', { class: 'pv-title', id: 'panel-title' }, title),
         h('p', { class: 'pv-title-en' }, titleEn)),
-      type === 'picks' && items.length ? h('p', { class: 'pv-note' }, '学长学姐挑的第一周可以放心去吃的摊位 · Safe bets for your first week, chosen by older students.') : null,
+      items.length ? h('p', { class: 'pv-note' }, note) : null,
       items.length
         ? h('ul', { class: 'stall-list' }, items.map((s, i) => stallRow(s, { rank: type === 'top' ? i + 1 : null, showCanteen: true })))
         : h('div', { class: 'empty' },

@@ -79,7 +79,7 @@
 .tag-pick { background: var(--color-accent-wash); color: var(--color-accent-ink); font-weight: 600; }
 .pv-note { font-size: var(--text-sm); color: var(--color-muted); }
 
-.score-line { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.score-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
 .score-line .stars { font-size: 1rem; }
 .score-line strong { color: var(--color-ink); font-size: var(--text-md); }
 
