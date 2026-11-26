@@ -1,6 +1,7 @@
 // Suggestion form on the About page: checks input in the browser, sends it to
 // POST /api/suggestions, and shows the server's field errors if it rejects anything.
 import { saveSuggestion } from './api.js';
+import { trackEvent } from './util.js';
 
 const form = document.getElementById('suggest-form');
 const done = document.getElementById('suggest-done');
@@ -85,6 +86,7 @@ form.addEventListener('submit', async (e) => {
   submit.classList.add('is-loading');
   try {
     await saveSuggestion(v);
+    trackEvent('suggestion', v.kind, v.canteen_id || 'none');
     form.hidden = true;
     done.hidden = false;
     done.focus();

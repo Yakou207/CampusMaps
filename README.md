@@ -47,7 +47,7 @@ accepted without HTTPS. A **super** administrator can add more accounts in the p
 | Path | What it is |
 | --- | --- |
 | `app.py` | Flask app: page routes and the JSON API (input validation lives here) |
-| `database.py`, `schema.sql` | SQLite access (parameterised queries only) and the two tables |
+| `database.py`, `schema.sql` | SQLite access (parameterised queries only) and the database tables |
 | `places.py` | Food categories, and the loader that imports `data/*.csv` into the database on first start |
 | `data/canteens.csv`, `data/stalls.csv` | The initial list of canteens and stalls (imported once; later changes are made in the admin panel) |
 | `templates/` | Jinja templates: map page, About page (with suggestion form), 404 |

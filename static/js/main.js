@@ -3,7 +3,7 @@ import * as api from './api.js';
 import { createMap } from './map.js';
 import { createPanel } from './panel.js';
 import { createSearch } from './search.js';
-import { h } from './util.js';
+import { h, trackEvent, trackView } from './util.js';
 
 const status = document.getElementById('map-status');
 
@@ -84,12 +84,17 @@ async function boot() {
   status.hidden = true;
 
   const chips = document.querySelectorAll('[data-open-list]');
+  let tracked = location.hash; // the landing view is counted by analytics.js
   panel = createPanel({
     root: document.getElementById('panel'),
     map,
     store,
     onChange: (view) => {
-      history.replaceState(null, '', viewToHash(view) || location.pathname + location.search);
+      const hash = viewToHash(view);
+      history.replaceState(null, '', hash || location.pathname + location.search);
+      // each opened canteen, stall or list counts as a page view in the statistics, e.g. /stall/s044
+      if (hash && hash !== tracked) trackView(hash.slice(1));
+      tracked = hash;
       chips.forEach((c) => c.setAttribute('aria-pressed', String(view?.type === c.dataset.openList)));
     },
   });
@@ -99,7 +104,11 @@ async function boot() {
     input: document.getElementById('search-input'),
     list: document.getElementById('search-results'),
     store,
-    onSelect: (type, id) => (type === 'canteen' ? panel.openCanteen(id) : panel.openStall(id)),
+    onSelect: (type, id) => {
+      trackEvent('search', 'select', `${type}/${id}`);
+      if (type === 'canteen') panel.openCanteen(id);
+      else panel.openStall(id);
+    },
   });
 
   chips.forEach((chip) => chip.addEventListener('click', () => {

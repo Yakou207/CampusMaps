@@ -9,6 +9,10 @@
   <link rel="preload" href="{{ url_for('static', filename='fonts/wenkai-400.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  {% if tongji_id %}
+  <meta name="baidu-tongji" content="{{ tongji_id }}">
+  <script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+  {% endif %}
   {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">

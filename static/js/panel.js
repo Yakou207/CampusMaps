@@ -2,7 +2,7 @@
 // and the "Top rated" / "Picks" lists. On desktop it floats beside the marker it belongs
 // to; on phones it is a bottom sheet that can be dragged between half and full height.
 import * as api from './api.js';
-import { h, icon, isDesktop, starLabel, stars, STAR_WORDS, timeAgo } from './util.js';
+import { h, icon, isDesktop, starLabel, stars, STAR_WORDS, timeAgo, trackEvent } from './util.js';
 
 const COMMENT_MAX = 200;
 const AREA = { phase1: ['一期', 'Phase 1'], phase2: ['二期', 'Phase 2'] };
@@ -463,6 +463,7 @@ export function createPanel({ root, map, store, onChange }) {
       submit.classList.add('is-loading');
       try {
         const res = await api.saveRating(s.id, n, textarea.value.trim());
+        trackEvent('rating', textarea.value.trim() ? 'stars_and_comment' : 'stars_only', s.id);
         status.className = 'form-status is-ok';
         const waiting = res.mine?.comment && res.mine.comment_status === 'pending';
         status.textContent = waiting

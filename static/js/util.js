@@ -68,3 +68,7 @@ export function timeAgo(iso) {
 
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const isDesktop = () => window.matchMedia('(min-width: 60rem)').matches;
+
+// Baidu Tongji: record a virtual page view or an event. Does nothing when statistics are off (no site id).
+export const trackView = (path) => window._hmt?.push(['_trackPageview', path]);
+export const trackEvent = (category, action, label = '') => window._hmt?.push(['_trackEvent', category, action, label]);

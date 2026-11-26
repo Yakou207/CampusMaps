@@ -49,6 +49,12 @@ app.secret_key = load_secret_key(app.instance_path)
 admin.register(app)  # the admin panel at /monitor (admin/ folder)
 
 
+@app.context_processor
+def analytics():
+    """Baidu Tongji site id, set on the server only, so local copies do not send visits to the statistics."""
+    return {"tongji_id": os.environ.get("BAIDU_TONGJI_ID", "")}
+
+
 def client_id():
     """The visitor's anonymous id (sent by static/js/api.js), or None if missing/malformed."""
     cid = request.headers.get("X-Client-Id", "")
