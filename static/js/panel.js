@@ -310,6 +310,8 @@ export function createPanel({ root, map, store, onChange }) {
     const summaryBox = h('div', { class: 'summary' });
     const form = rateForm(s, { summaryBox, reviewsBox });
     loadRatings(s, { summaryBox, reviewsBox, form });
+    // the About page's suggestion form, prefilled with this stall as a correction
+    const correct = `/about?canteen=${encodeURIComponent(s.canteen_id || '')}&stall=${encodeURIComponent(s.name_zh)}&kind=correction#suggest`;
 
     return h('div', { class: 'pv' },
       backButton(),
@@ -331,10 +333,12 @@ export function createPanel({ root, map, store, onChange }) {
         h('h3', { class: 'pv-section-title', id: 'rate-title' }, '评分', h('span', { class: 'en' }, 'Ratings')),
         summaryBox,
         form),
+      !s.price || !s.hours ? h('div', { class: 'fill-in' },
+        h('p', {}, '价格或营业时间还空着？欢迎随手补充 · Missing price or hours?'),
+        h('a', { class: 'btn', href: correct }, '补充 Add them')) : null,
       reviewsBox,
       h('p', { class: 'pv-foot' }, '信息有误？',
-        h('a', { href: `/about?canteen=${encodeURIComponent(s.canteen_id || '')}&stall=${encodeURIComponent(s.name_zh)}&kind=correction#suggest` },
-          '告诉我们 · Report a mistake')));
+        h('a', { href: correct }, '告诉我们 · Report a mistake')));
   }
 
   function renderSummary(box, summary) {

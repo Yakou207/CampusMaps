@@ -176,3 +176,12 @@
 .review-text { font-size: var(--text-sm); white-space: pre-line; overflow-wrap: anywhere; }
 .review-text.is-blank { color: var(--color-muted); }
 .loading { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* "Missing price or hours?" prompt on stalls without them */
+.fill-in {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-sm);
+  padding: var(--space-sm); border: 1px dashed var(--color-rule); border-radius: 10px; background: var(--color-paper);
+  font-size: var(--text-sm); color: var(--color-muted);
+}
+.fill-in p { flex: 1 1 12rem; min-width: 0; }
+.fill-in .btn { min-height: 40px; padding: 0 var(--space-md); }
