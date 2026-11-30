@@ -1,5 +1,35 @@
 [
  {
+  "osm_id": "n3097699410",
+  "name_zh": "湖畔餐厅",
+  "name_en": "",
+  "amenity": "restaurant",
+  "lat": 22.3514591,
+  "lon": 113.5277825,
+  "building_id": "b-w305187092",
+  "building_name": "学三食堂"
+ },
+ {
+  "osm_id": "n3097699411",
+  "name_zh": "星火门",
+  "name_en": "",
+  "amenity": "restaurant",
+  "lat": 22.3519278,
+  "lon": 113.527467,
+  "building_id": "b-w305187092",
+  "building_name": "学三食堂"
+ },
+ {
+  "osm_id": "n3097699412",
+  "name_zh": "饭师兄",
+  "name_en": "",
+  "amenity": "restaurant",
+  "lat": 22.3518506,
+  "lon": 113.5271148,
+  "building_id": "b-w305187092",
+  "building_name": "学三食堂"
+ },
+ {
   "osm_id": "n11063115265",
   "name_zh": "春晖园",
   "name_en": "Chuihui Yuan Canteen",
@@ -138,16 +168,6 @@
   "lon": 113.5129667,
   "building_id": "b-w1081327620",
   "building_name": "V29 容闳楼"
- },
- {
-  "osm_id": "n11206950140",
-  "name_zh": "兰州牛肉面",
-  "name_en": "",
-  "amenity": "restaurant",
-  "lat": 22.3545508,
-  "lon": 113.5133615,
-  "building_id": "b-w1206553328",
-  "building_name": null
  },
  {
   "osm_id": "n11206950143",
@@ -360,6 +380,16 @@
   "building_name": null
  },
  {
+  "osm_id": "n11914523239",
+  "name_zh": "老屋咖啡",
+  "name_en": "",
+  "amenity": "cafe",
+  "lat": 22.3579831,
+  "lon": 113.498591,
+  "building_id": null,
+  "building_name": null
+ },
+ {
   "osm_id": "n12207172200",
   "name_zh": "贤贤居餐厅",
   "name_en": "Staff's Club",
@@ -388,6 +418,16 @@
   "lon": 113.5128178,
   "building_id": "b-w664093273",
   "building_name": "V27 雨果楼"
+ },
+ {
+  "osm_id": "n12791241371",
+  "name_zh": "那溪手作茶果",
+  "name_en": "",
+  "amenity": "restaurant",
+  "lat": 22.3596667,
+  "lon": 113.4949402,
+  "building_id": "b-w1381615264",
+  "building_name": "那溪手作茶果"
  },
  {
   "osm_id": "n12855395420",
@@ -630,18 +670,8 @@
   "building_name": "V27 雨果楼"
  },
  {
-  "osm_id": "n13589512020",
-  "name_zh": "发达猫",
-  "name_en": "",
-  "amenity": "cafe",
-  "lat": 22.3545475,
-  "lon": 113.5132884,
-  "building_id": "b-w1206553328",
-  "building_name": null
- },
- {
   "osm_id": "n13597204664",
-  "name_zh": "牛肉面·东北饺子·螺蛳粉",
+  "name_zh": "老上海 餛飩鋪",
   "name_en": "",
   "amenity": "restaurant",
   "lat": 22.3625701,
@@ -941,11 +971,11 @@
  },
  {
   "osm_id": "n14139004819",
-  "name_zh": "轻食",
+  "name_zh": "悦轻荷 轻食",
   "name_en": "",
   "amenity": "restaurant",
-  "lat": 22.3533779,
-  "lon": 113.5172333,
+  "lat": 22.3534176,
+  "lon": 113.51703,
   "building_id": "b-w664093255",
   "building_name": null
  },
@@ -1008,5 +1038,65 @@
   "lon": 113.5125094,
   "building_id": "b-w664093274",
   "building_name": "榆栈"
+ },
+ {
+  "osm_id": "n14279968110",
+  "name_zh": "WOW冰室",
+  "name_en": "",
+  "amenity": "restaurant",
+  "lat": 22.3534203,
+  "lon": 113.5170972,
+  "building_id": "b-w664093255",
+  "building_name": null
+ },
+ {
+  "osm_id": "n14296302344",
+  "name_zh": "面夫子 鲜肉包",
+  "name_en": "",
+  "amenity": "restaurant",
+  "lat": 22.3625974,
+  "lon": 113.5117902,
+  "building_id": "b-w1191618600",
+  "building_name": null
+ },
+ {
+  "osm_id": "n14296302345",
+  "name_zh": "清真 兰州牛肉面 饺子 浇盖饭",
+  "name_en": "",
+  "amenity": "restaurant",
+  "lat": 22.3625484,
+  "lon": 113.5116905,
+  "building_id": "b-w1191618600",
+  "building_name": null
+ },
+ {
+  "osm_id": "n14318288935",
+  "name_zh": "茶作",
+  "name_en": "",
+  "amenity": "cafe",
+  "lat": 22.3545522,
+  "lon": 113.5132845,
+  "building_id": "b-w1206553328",
+  "building_name": null
+ },
+ {
+  "osm_id": "w305187092",
+  "name_zh": "学三食堂",
+  "name_en": "Canteen No.3",
+  "amenity": "restaurant",
+  "lat": 22.3516032,
+  "lon": 113.5274683,
+  "building_id": null,
+  "building_name": null
+ },
+ {
+  "osm_id": "w1381615264",
+  "name_zh": "那溪手作茶果",
+  "name_en": "",
+  "amenity": "restaurant",
+  "lat": 22.359686,
+  "lon": 113.4949408,
+  "building_id": null,
+  "building_name": null
  }
 ]

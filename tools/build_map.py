@@ -25,8 +25,10 @@ SRC = ROOT / "tools" / "osm_raw.json"
 OUT_SVG = ROOT / "static" / "map" / "campus.svg"
 OUT_FOOD = ROOT / "static" / "map" / "osm_food.json"
 
-SOUTH, WEST, NORTH, EAST = 22.3485, 113.5040, 22.3715, 113.5215
-WIDTH = 2400  # SVG units across the bounding box
+# The campus is tall and narrow, so the map reaches further east and west than the campus itself:
+# that leaves room to pan sideways on wide screens.
+SOUTH, WEST, NORTH, EAST = 22.3485, 113.4940, 22.3715, 113.5340
+UNITS_PER_DEGREE_LON = 2400 / 0.0175  # map scale (unchanged since the first, narrower map)
 
 rng = random.Random(20261011)
 
@@ -35,7 +37,8 @@ def merc_y(lat):
     return math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
 
 
-K = WIDTH / math.radians(EAST - WEST)
+K = UNITS_PER_DEGREE_LON / math.radians(1)
+WIDTH = round(math.radians(EAST - WEST) * K)
 HEIGHT = (merc_y(NORTH) - merc_y(SOUTH)) * K
 
 
