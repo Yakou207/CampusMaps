@@ -411,15 +411,17 @@ export function createPanel({ root, map, store, onChange }) {
       'aria-describedby': `${uid}-cerr`,
     });
     const submit = h('button', { class: 'btn btn-primary', type: 'submit' }, '提交评分 Submit');
-    const mineNote = h('p', { class: 'rate-mine' });
+    const cancel = h('button', { class: 'btn', type: 'button', hidden: true }, '取消 Cancel');
     const status = h('p', { class: 'form-status', role: 'status', 'aria-live': 'polite' });
     const form = h('form', { class: 'rate-form', novalidate: true },
       fieldset,
       h('div', { class: 'field' },
         h('label', { class: 'field-label', for: `${uid}-comment` }, '一句话评价（可选，审核通过后公开）· Comment (optional, shown after review)'),
         textarea, commentError),
-      h('div', { class: 'rate-foot' }, counter, submit),
-      mineNote, status);
+      h('div', { class: 'rate-foot' }, counter, h('span', { class: 'rate-actions' }, cancel, submit)));
+    // once the visitor has rated, the form folds into a short summary of their rating with an Edit button
+    const mineCard = h('div', { class: 'rate-mine', hidden: true });
+    const box = h('div', { class: 'rate-box' }, status, mineCard, form);
 
     const selected = () => Number(row.querySelector('input:checked')?.value || 0);
     const showCaption = () => {
@@ -443,7 +445,13 @@ export function createPanel({ root, map, store, onChange }) {
       commentError.textContent = '';
     });
 
-    form.prefill = (mine) => {
+    const fold = (folded) => {
+      mineCard.hidden = !folded;
+      form.hidden = folded;
+    };
+    cancel.addEventListener('click', () => fold(true));
+
+    box.prefill = (mine) => {
       if (!mine) return;
       const input = row.querySelector(`input[value="${mine.stars}"]`);
       if (input) input.checked = true;
@@ -451,7 +459,15 @@ export function createPanel({ root, map, store, onChange }) {
       updateCounter();
       showCaption();
       submit.textContent = '更新评分 Update';
-      mineNote.textContent = `你 ${timeAgo(mine.updated_at).split(' · ')[0]}评过，可以随时修改 · You rated this ${timeAgo(mine.updated_at).split(' · ')[1]}. You can change it any time.`;
+      cancel.hidden = false;
+      // the rating itself is listed under Reviews, marked "我 · You"
+      mineCard.replaceChildren(
+        h('p', {}, `你评了 ${mine.stars} 星，在下方“我”那一条可以看到 · You gave ${mine.stars} star${mine.stars > 1 ? 's' : ''}; it's listed below as "You".`),
+        h('button', {
+          class: 'btn', type: 'button',
+          onclick: () => { status.textContent = ''; fold(false); row.querySelector('input:checked')?.focus(); },
+        }, '修改 Edit'));
+      fold(true);
     };
 
     form.addEventListener('submit', async (e) => {
@@ -481,9 +497,8 @@ export function createPanel({ root, map, store, onChange }) {
         status.textContent = waiting
           ? '评分已保存，评论审核通过后公开 · Rating saved — your comment will appear after review.'
           : res.created ? '已保存，谢谢！· Saved — thanks!' : '已更新你的评分 · Your rating was updated.';
-        submit.textContent = '更新评分 Update';
         renderSummary(summaryBox, res.summary);
-        form.prefill(res.mine);
+        box.prefill(res.mine);
         store.applySummary(s.id, res.summary);
         const data = await api.getStallRatings(s.id).catch(() => null);
         if (data) renderReviews(reviewsBox, data.ratings);
@@ -496,7 +511,7 @@ export function createPanel({ root, map, store, onChange }) {
         submit.classList.remove('is-loading');
       }
     });
-    return form;
+    return box;
   }
 
   function clusterView(list) {
