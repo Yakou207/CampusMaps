@@ -73,8 +73,19 @@
         <p class="field-error" id="err-stall_name"></p>
       </div>
 
+      <fieldset class="field hours-field" aria-describedby="err-hours">
+        <legend class="field-label">营业时间（可选）<span class="en">Opening hours (optional)</span></legend>
+        <div class="hours-pair">
+          <label class="hours-time"><span>开门 <span class="en">Opens</span></span>
+            <input class="input" type="time" name="opens" id="f-opens"></label>
+          <label class="hours-time"><span>关门 <span class="en">Closes</span></span>
+            <input class="input" type="time" name="closes" id="f-closes"></label>
+        </div>
+        <p class="field-error" id="err-hours"></p>
+      </fieldset>
+
       <div class="field">
-        <label class="field-label" for="f-message">具体说说 <span class="en">Details</span> <span class="req">必填 · required</span></label>
+        <label class="field-label" for="f-message">具体说说 <span class="en">Details</span> <span class="req" id="message-req">必填 · required</span></label>
         <textarea class="textarea" id="f-message" name="message" maxlength="500" rows="4"
                   placeholder="卖什么、大概价格、营业时间，或者哪里写错了 · What they sell, price, opening hours, or what's wrong"
                   aria-describedby="hint-message err-message"></textarea>

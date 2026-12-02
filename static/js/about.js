@@ -11,6 +11,7 @@ const fields = {
   kind: form.querySelector('.kind-field'),
   canteen_id: form.elements.canteen_id,
   stall_name: form.elements.stall_name,
+  hours: form.querySelector('.hours-field'),
   message: form.elements.message,
   contact: form.elements.contact,
 };
@@ -33,6 +34,8 @@ function values() {
     kind: form.elements.kind.value,
     canteen_id: fields.canteen_id.value,
     stall_name: fields.stall_name.value.trim(),
+    opens: form.elements.opens.value,
+    closes: form.elements.closes.value,
     message: fields.message.value.trim(),
     contact: fields.contact.value.trim(),
   };
@@ -42,8 +45,19 @@ function check(v) {
   const errors = {};
   if (!v.kind) errors.kind = '请选择一项 · Choose one of the options.';
   if (v.kind === 'new_stall' && !v.stall_name) errors.stall_name = '请填写摊位名称 · Tell us the stall’s name.';
-  if (v.message.length < 5) errors.message = '请多写几个字（至少 5 个字）· Add a little more detail (5+ characters).';
+  if (!v.opens !== !v.closes) errors.hours = '请把开门和关门时间都选上 · Pick both the opening and closing time.';
+  const hasHours = v.opens && v.closes;
+  if (!hasHours && v.message.length < 5) errors.message = '请多写几个字（至少 5 个字）· Add a little more detail (5+ characters).';
+  if (hasHours && withHours(v).message.length > 500) errors.message = '内容最多 500 字 · Keep it under 500 characters.';
   return errors;
+}
+
+// the chosen hours go to the server as the first line of the message
+function withHours(v) {
+  const { opens, closes, ...rest } = v;
+  if (!opens || !closes) return rest;
+  const line = `营业时间 Hours: ${opens}–${closes}`;
+  return { ...rest, message: rest.message ? `${line}\n${rest.message}` : line };
 }
 
 function showErrors(errors) {
@@ -60,12 +74,18 @@ function updateKind() {
   document.getElementById('stall-req').hidden = !required;
 }
 
+function updateMessageReq() {
+  document.getElementById('message-req').hidden = Boolean(form.elements.opens.value && form.elements.closes.value);
+}
+
 form.addEventListener('change', (e) => {
   if (e.target.name === 'kind') updateKind();
+  updateMessageReq();
   if (attempted) showErrors(check(values()));
 });
 form.addEventListener('input', (e) => {
   if (e.target === fields.message) counter.textContent = fields.message.value.length;
+  updateMessageReq();
   if (attempted) showErrors(check(values()));
 });
 
@@ -79,13 +99,15 @@ form.addEventListener('submit', async (e) => {
   showErrors(errors);
   if (Object.keys(errors).length) {
     const first = Object.keys(fields).find((k) => errors[k]);
-    (first === 'kind' ? form.querySelector('input[name="kind"]') : fields[first]).focus();
+    const target = { kind: form.querySelector('input[name="kind"]'),
+      hours: form.elements.opens.value ? form.elements.closes : form.elements.opens }[first] || fields[first];
+    target.focus();
     return;
   }
   submit.disabled = true;
   submit.classList.add('is-loading');
   try {
-    await saveSuggestion(v);
+    await saveSuggestion(withHours(v));
     trackEvent('suggestion', v.kind, v.canteen_id || 'none');
     form.hidden = true;
     done.hidden = false;
@@ -107,6 +129,7 @@ document.getElementById('suggest-again').addEventListener('click', () => {
   showErrors({});
   counter.textContent = '0';
   updateKind();
+  updateMessageReq();
   done.hidden = true;
   form.hidden = false;
   form.querySelector('input[name="kind"]').focus();
